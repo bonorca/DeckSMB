@@ -16,9 +16,9 @@ A [Decky Loader](https://decky.xyz/) plugin to set up  a Samba/SMB server on Ste
 ## Features
 <img src="assets/main.jpg"  alt="DeckSMB main screen"/>
 
-- **One-click Samba setup** — automated install/uninstall
-- **Start / Stop** — SMB service with a toggle switch
-- **Manage shared folders** — add, remove, and enable/disable shares
+- **One-click automated SMB install/uninstall**
+- **Easy SMB service toggle**
+- **Manage shared folders like add, remove, enable/disable**
 
 ## Quick Start
 
