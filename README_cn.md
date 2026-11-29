@@ -13,7 +13,7 @@
 
 ## 功能
 
-<img src="assets/main_cn.jpg"  alt="DeckSMB 主界面"/>
+<img src="assets/main.jpg"  alt="DeckSMB 主界面"/>
 
 - **一键安装 Samba** — 自动化安装/卸载
 - **启动 / 停止** — 通过开关切换 SMB 服务
