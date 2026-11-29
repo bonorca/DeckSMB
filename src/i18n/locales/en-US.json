@@ -22,8 +22,7 @@
   },
   "shares": {
     "title": "Shared Folders",
-    "noShares": "No shares configured",
-    "remove": "Remove \"{{name}}\""
+    "noShares": "No shares configured"
   },
   "server": {
     "title": "Samba Server",
@@ -34,19 +33,23 @@
     "starting": "Starting...",
     "running": "Running",
     "stopped": "Stopped",
+    "macOther": "Mac / other",
     "username": "Username",
-    "addFolders": "Add Folders",
+    "addFolders": "Add Folder",
     "changePassword": "Change Password",
     "changePasswordTitle": "Change SMB Password",
     "newPassword": "New Password",
     "passwordEmpty": "Password cannot be empty",
     "passwordFailed": "Failed to set password",
-    "uninstallSamba": "Uninstall Samba"
+    "uninstallSamba": "Uninstall Samba",
+    "more": "More"
   },
   "uninstall": {
     "title": "Uninstalling Samba",
     "status": "Status",
-    "removing": "Removing and cleaning..."
+    "removing": "Removing and cleaning...",
+    "confirmTitle": "Uninstall Samba?",
+    "confirmDesc": "Samba will be stopped and removed, and connected devices will lose access. Your shared folders and password will be kept."
   },
   "logs": {
     "export": "Export Logs",

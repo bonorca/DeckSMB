@@ -3,11 +3,13 @@ import {
   PanelSection,
   PanelSectionRow,
   ToggleField,
+  Toggle,
   TextField,
   Field,
   Focusable,
   DialogButton,
   ModalRoot,
+  ConfirmModal,
   showModal,
   staticClasses,
 } from "@decky/ui";
@@ -276,6 +278,13 @@ const FolderBrowserModal: FC<{
 };
 
 
+const InfoRow: FC<{ label: string; value: string }> = ({ label, value }) => (
+  <div style={{ display: "flex", justifyContent: "space-between", padding: "4px 0" }}>
+    <span style={{ opacity: 0.7 }}>{label}</span>
+    <span style={{ fontFamily: "monospace" }}>{value}</span>
+  </div>
+);
+
 const ShareListPanel: FC<{ shares: Share[]; onRefresh: () => void }> = ({ shares, onRefresh }) => {
   const handleRemove = async (name: string) => {
     await removeShare(name);
@@ -287,35 +296,29 @@ const ShareListPanel: FC<{ shares: Share[]; onRefresh: () => void }> = ({ shares
     onRefresh();
   };
 
-  if (shares.length === 0) {
-    return (
-      <PanelSection title={t("shares.title")}>
+  return (
+    <PanelSection title={t("shares.title")}>
+      {shares.length === 0 && (
         <PanelSectionRow>
           <Field label={t("shares.noShares")}>{}</Field>
         </PanelSectionRow>
-      </PanelSection>
-    );
-  }
-
-  return (
-    <PanelSection title={t("shares.title")}>
+      )}
       {shares.map((share) => (
-        <Fragment key={share.name}>
-          <PanelSectionRow>
-            <ToggleField
-              label={share.name}
-              description={share.path}
-              checked={share.enabled}
-              onChange={(val: boolean) => handleToggle(share.name, val)}
-            />
-          </PanelSectionRow>
-          <PanelSectionRow>
-            <ButtonItem layout="below" onClick={() => handleRemove(share.name)}>
-              <FaTrash /> {t("shares.remove", { name: share.name })}
-            </ButtonItem>
-          </PanelSectionRow>
-        </Fragment>
+        <PanelSectionRow key={share.name}>
+          <Field label={share.name} description={share.path}>
+            <Focusable style={{ display: "flex", alignItems: "center", gap: "8px" }} flow-children="horizontal">
+              <Toggle value={share.enabled} onChange={(val: boolean) => handleToggle(share.name, val)} />
+              <DialogButton
+                style={{ minWidth: 0, width: "40px", padding: "10px 0" }}
+                onClick={() => handleRemove(share.name)}
+              >
+                <FaTrash />
+              </DialogButton>
+            </Focusable>
+          </Field>
+        </PanelSectionRow>
       ))}
+      <AddSharePanel onAdded={onRefresh} />
     </PanelSection>
   );
 };
@@ -388,11 +391,22 @@ const Content: FC = () => {
     );
   }
 
-  const handleUninstall = async () => {
-    setUninstalling(true);
-    await uninstallSamba();
-    setUninstalling(false);
-    await refresh();
+  const handleUninstall = () => {
+    showModal(
+      <ConfirmModal
+        strTitle={t("uninstall.confirmTitle")}
+        strDescription={t("uninstall.confirmDesc")}
+        strOKButtonText={t("server.uninstallSamba")}
+        strCancelButtonText={t("modal.cancel")}
+        bDestructiveWarning={true}
+        onOK={async () => {
+          setUninstalling(true);
+          await uninstallSamba();
+          setUninstalling(false);
+          await refresh();
+        }}
+      />
+    );
   };
 
   return (
@@ -413,9 +427,15 @@ const Content: FC = () => {
           />
         </PanelSectionRow>
         <PanelSectionRow>
-          <Field label={t("server.username")}>deck</Field>
+          <div style={{ backgroundColor: "rgba(255, 255, 255, 0.05)", borderRadius: "4px", padding: "8px 12px" }}>
+            <InfoRow label="Windows" value={`\\\\${status!.netbios_name}`} />
+            {status!.ip && <InfoRow label={t("server.macOther")} value={`smb://${status!.ip}`} />}
+            <InfoRow label={t("server.username")} value="deck" />
+          </div>
         </PanelSectionRow>
-        <AddSharePanel onAdded={refresh} />
+      </PanelSection>
+      <ShareListPanel shares={shares} onRefresh={refresh} />
+      <PanelSection title={t("server.more")}>
         <PanelSectionRow>
           <ButtonItem layout="below" onClick={() => showModal(
             <TextInputModal
@@ -443,7 +463,6 @@ const Content: FC = () => {
           </PanelSectionRow>
         </div>
       </PanelSection>
-      <ShareListPanel shares={shares} onRefresh={refresh} />
     </Fragment>
   );
 };

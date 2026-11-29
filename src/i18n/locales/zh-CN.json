@@ -22,8 +22,7 @@
   },
   "shares": {
     "title": "共享文件夹",
-    "noShares": "未配置共享",
-    "remove": "移除 \"{{name}}\""
+    "noShares": "未配置共享"
   },
   "server": {
     "title": "Samba 服务器",
@@ -34,6 +33,7 @@
     "starting": "启动中...",
     "running": "运行中",
     "stopped": "已停止",
+    "macOther": "Mac / 其他",
     "username": "用户名",
     "addFolders": "添加文件夹",
     "changePassword": "更改密码",
@@ -41,12 +41,15 @@
     "newPassword": "新密码",
     "passwordEmpty": "密码不能为空",
     "passwordFailed": "密码设置失败",
-    "uninstallSamba": "卸载 Samba"
+    "uninstallSamba": "卸载 Samba",
+    "more": "更多"
   },
   "uninstall": {
     "title": "正在卸载 Samba",
     "status": "状态",
-    "removing": "正在移除和清理..."
+    "removing": "正在移除和清理...",
+    "confirmTitle": "卸载 Samba？",
+    "confirmDesc": "Samba 将被停止并移除，已连接的设备将无法访问。共享文件夹和密码会保留。"
   },
   "logs": {
     "export": "导出日志",
