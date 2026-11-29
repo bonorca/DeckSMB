@@ -21,7 +21,7 @@
 
 ## 安装
 
-1. 从 [Release](https://github.com/chillibeaver/DeckSMB/releases) 下载 ZIP 文件
+1. 从 [Release](https://github.com/bonorca/DeckSMB/releases) 下载 ZIP 文件
 2. 在 Decky Loader 中，进入 **设置** → **通用** → 启用 **开发者模式**
 3. 进入 **开发者** 选项卡 → **从 ZIP 安装插件**
 4. 打开插件并点击 **安装 Samba**

@@ -1,6 +1,6 @@
 {
   "name": "DeckSMB",
-  "author": "chillibeaver",
+  "author": "bonorca",
   "flags": ["debug", "root"],
   "api_version": 1,
   "publish": {

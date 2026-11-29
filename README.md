@@ -22,7 +22,7 @@ A [Decky Loader](https://decky.xyz/) plugin to set up  a Samba/SMB server on Ste
 
 ## Quick Start
 
-1. Download ZIP from [Release](https://github.com/chillibeaver/DeckSMB/releases)
+1. Download ZIP from [Release](https://github.com/bonorca/DeckSMB/releases)
 2. In Decky Loader, go to **Settings** → **General** → enable **Developer Mode**
 3. Go to the **Developer** tab → **Install Plugin from ZIP**
 4. Open the plugin and click **Install Samba**
